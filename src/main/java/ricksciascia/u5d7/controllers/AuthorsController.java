@@ -48,18 +48,19 @@ public class AuthorsController {
     public Author saveAutore(@RequestBody AuthorPayload payload) {
         return this.authorsService.saveAuthor(payload);
     }
-////    PUT
-////    PUT /authors/123 => modifica lo specifico autore
-//    @PutMapping("/{authorId}")
-//    public Author editAutore(@RequestBody AuthorPayload payload, @PathVariable long authorId) {
-//
-//
-//    }
-////    DELETE
-////    DELETE /authors/123 => cancella lo specifico autore
-//    @DeleteMapping("/{authorId}")
-//    public void deleteAutore() {
-//
-//    }
+//    PUT
+//    PUT /authors/123 => modifica lo specifico autore
+    @PutMapping("/{authorId}")
+    public Author editAutore(@RequestBody AuthorPayload payload, @PathVariable long authorId) {
+        return this.authorsService.updateAuthorById(authorId,payload);
+
+    }
+//    DELETE
+//    DELETE /authors/123 => cancella lo specifico autore
+    @DeleteMapping("/{authorId}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deleteAutore(@PathVariable long authorId) {
+        this.authorsService.deleteAuthorById(authorId);
+    }
 
 }

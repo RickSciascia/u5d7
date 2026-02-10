@@ -5,6 +5,7 @@ import ricksciascia.u5d7.entities.Author;
 import ricksciascia.u5d7.exceptions.NotFoundException;
 import ricksciascia.u5d7.payloads.AuthorPayload;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -39,5 +40,32 @@ public class AuthorsService {
         }
         if(autoreTrovato == null) throw new NotFoundException(authorId);
         return autoreTrovato;
+    }
+
+//  PUT
+
+    public Author updateAuthorById(long authorId, AuthorPayload payload) {
+        Author trovato = null;
+        for(Author author : this.authorsDB) {
+            if(author.getId() == authorId) {
+                trovato = author;
+                trovato.setName(payload.getName());
+                trovato.setSurname(payload.getSurname());
+                trovato.setEmail(payload.getEmail());
+                trovato.setDataDiNascita(payload.getDataDiNascita());
+            }
+        }
+        if(trovato == null) throw new NotFoundException(authorId);
+        return trovato;
+    }
+
+//  DELETE
+    public void deleteAuthorById(long authorId) {
+        Author found = null;
+        for(Author author: this.authorsDB) {
+            if(author.getId() == authorId) found = author;
+        }
+        if(found == null) throw new NotFoundException(authorId);
+        this.authorsDB.remove(found);
     }
 }
