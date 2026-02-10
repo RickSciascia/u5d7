@@ -1,9 +1,5 @@
 package ricksciascia.u5d7.entities;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -12,13 +8,11 @@ import lombok.Setter;
 import java.time.LocalDate;
 import java.util.Random;
 
-@Entity
+
 @NoArgsConstructor
 @Getter
 @Setter
 public class Author {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Setter(AccessLevel.NONE)
     private long id;
     private String name;
